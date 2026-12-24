@@ -1,0 +1,5 @@
+node_modules/
+target/
+.sameshare/
+test_snapshots/
+dist/

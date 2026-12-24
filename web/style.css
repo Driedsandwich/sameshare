@@ -1,0 +1,103 @@
+@font-face {
+  font-family: Archivo;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --surface: #f0f1f3;
+  --border: #b9bcc2;
+  --text: #15171c;
+  --text-muted: #50545c;
+  --cash: #ffc400;
+  --accent: #15171c;
+  --on-accent: #ffffff;
+  --focus: #0b57d0;
+  --vessel: clamp(8rem, 17vw, 11.5rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--background); color: var(--text); font: 400 1.0625rem/1.45 Archivo, Arial, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.page { max-width: 77rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+
+header { display: flex; justify-content: space-between; align-items: baseline; padding-block: 1.25rem; }
+header .name { font-size: 1.375rem; font-weight: 750; letter-spacing: -.02em; }
+nav { display: flex; gap: 1.5rem; }
+
+h1 { font-size: clamp(2rem, 5.2vw, 3.75rem); font-weight: 750; line-height: 1.02; letter-spacing: -.035em; margin-block: clamp(1rem, 3vw, 2rem) 1rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.125rem); font-weight: 700; line-height: 1.1; letter-spacing: -.025em; }
+.lead { max-width: 44rem; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+.key { display: inline-block; white-space: nowrap; margin-right: .75rem; }
+.key::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .4em; border: 2px solid var(--text); vertical-align: -.05em; }
+.key.cash::before { background: var(--cash); }
+#covered { font-variant-numeric: tabular-nums; }
+
+/* The comparison: width is what a holder asked for, height is how much of it was paid. */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+figcaption b { display: block; font-size: 1.25rem; letter-spacing: -.01em; }
+figcaption span { color: var(--text-muted); }
+.holders { display: flex; gap: .625rem; margin-top: 1rem; position: relative; }
+.holder { flex: var(--asked) 1 0; min-width: 0; }
+.asked { display: block; font-size: .875rem; line-height: 1.25rem; color: var(--text-muted); white-space: nowrap; }
+.vessel { height: var(--vessel); border: 2px solid var(--text); margin-block: .375rem .625rem; position: relative; }
+.vessel i { position: absolute; inset: auto 0 0; height: calc(var(--part) * 100%); background: var(--cash); transition: height .3s ease-out; }
+.paid { display: block; font-size: clamp(1rem, 1.6vw, 1.3125rem); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.for, .who { display: block; font-size: .875rem; line-height: 1.35; }
+.for { white-space: nowrap; }
+.for { color: var(--text-muted); }
+/* Same box as the inside of a vessel: below the label row, within the borders. */
+.level { position: absolute; inset-inline: -.75rem; top: calc(1.625rem + 2px); height: calc(var(--vessel) - 4px); pointer-events: none; }
+.level::before { content: ""; position: absolute; inset-inline: 0; bottom: calc(var(--part) * 100% - 1px); border-top: 2px dashed var(--text); }
+.level b { position: absolute; right: 1.125rem; bottom: calc(var(--part) * 100% + .25rem); padding-inline: .3rem; background: var(--background); font-variant-numeric: tabular-nums; }
+.level.high b { bottom: calc(var(--part) * 100% - 1.875rem); }
+
+.controls { display: grid; grid-template-columns: auto 1fr 6.5rem; gap: 1.5rem; align-items: center; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.controls label, .controls b { font-size: 1.125rem; font-weight: 700; }
+.controls small { font-size: .9375rem; font-weight: 400; color: var(--text-muted); }
+.controls b { text-align: right; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 2.75rem; accent-color: var(--accent); cursor: grab; }
+
+.run { display: flex; align-items: center; gap: 1.25rem; margin-top: .75rem; }
+.run p { max-width: 38rem; }
+button { font: inherit; font-weight: 700; white-space: nowrap; min-height: 3.25rem; padding: .75rem 1.5rem; border: 2px solid var(--accent); border-radius: .25rem; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+button:disabled { background: var(--surface); color: var(--text-muted); border-color: var(--border); cursor: default; }
+
+#steps { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+#steps[hidden] { display: none; }
+#steps li { border-top: 4px solid var(--border); padding-top: .625rem; color: var(--text-muted); }
+#steps li[data-state="now"], #steps li[data-state="done"] { border-color: var(--text); color: var(--text); }
+#steps b { display: block; }
+#steps li[data-state="done"] b::after { content: " ✓"; }
+#steps a, #steps span { display: block; width: fit-content; font-size: .875rem; }
+#outcome { margin-top: 1.5rem; padding: 1.125rem 1.25rem; background: var(--surface); font-size: 1.125rem; }
+
+section + section { margin-top: clamp(3.5rem, 9vw, 6.5rem); }
+.intro { max-width: 42rem; margin-block: .625rem 1.5rem; }
+form { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: end; }
+form label { font-weight: 700; }
+form input { display: block; width: 12rem; min-height: 3.25rem; margin-top: .375rem; padding-inline: .875rem; font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: var(--background); border: 2px solid var(--text); border-radius: .25rem; }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.75rem; min-height: 5.5rem; }
+dl div { border-top: 1px solid var(--border); padding-top: .625rem; }
+dl .error { grid-column: 1 / -1; }
+dt { color: var(--text-muted); }
+dd { margin: 0; font-size: 1.75rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+pre { overflow-x: auto; padding: 1.125rem 1.25rem; background: var(--surface); font: .9375rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+footer { margin-top: clamp(3.5rem, 9vw, 6.5rem); padding-block: 1.5rem 2.5rem; color: var(--text-muted); }
+
+@media (max-width: 48rem) {
+  .compare, dl { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: 1fr auto; gap: .25rem 1rem; }
+  .controls input { grid-row: 2; grid-column: 1 / -1; }
+  .run { flex-direction: column; align-items: stretch; }
+  #steps { grid-template-columns: 1fr; }
+  .asked, .for, .who { font-size: .8125rem; }
+  nav { gap: 1rem; font-size: .9375rem; }
+  form, form label, form input, form button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 21.5rem) { .paid, .level b { font-size: .8125rem; } .asked, .for { font-size: .6875rem; } }

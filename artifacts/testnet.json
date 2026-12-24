@@ -1,0 +1,26 @@
+{
+  "network": "testnet",
+  "opened": "2026-12-24T19:54:46.331Z",
+  "contracts": {
+    "share": "CCNEWNQY343H32VEBX4W6TLJ3OE2WPN5OJGTEMQA6CZJCSADMIX7RXJH",
+    "window": "CAPVXQSI54MLROL2H6OMDQABVNH7Z7QUBQZTUWTFA4LE4LDXKV77ERZK",
+    "cash": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "wasm": {
+      "window": "36dd958eb290acf0073e20c6a463ef5fdd6f34a5177f307a2e72152d20e1632a"
+    }
+  },
+  "holders": {
+    "Broker client 1001": "MCGG4QPVUVDSUOL4IFTZ3XBDFWVTLKZXAIQJ2C3ZBCJZX5BRQUP7QAAAAAAAAAAD5EF7C",
+    "Broker client 1002": "MCGG4QPVUVDSUOL4IFTZ3XBDFWVTLKZXAIQJ2C3ZBCJZX5BRQUP7QAAAAAAAAAAD5JUMC",
+    "Dana": "GDXTAR5W23BNCV3DUFUTDOVMG5PU7QXA7YLQWZYP7UFI4N4DFD6GUDYD"
+  },
+  "transactions": {
+    "issue shares to approved holders": "75983d09d2c62dbe2ebc0642cafee18f84e52ee9137405e832fb0932cbd02436",
+    "open the share to contracts": "9cc1e2b65c5b5044184b41584c11056da8c8f388ea38c38bb8577d893fba5a6e",
+    "deploy window": "4dfbfbf9c1ae673c35880dc4eb1261208d4a4ae6a15d8ccc5aacbee35ba804f1",
+    "approve the window as a holder": "3f079279aa9e9c2525af656b6641a61925f7ff4f16dc0fa05509ecfe84354d58",
+    "request by Broker client 1001": "36bd441d59523bbb919a43fe65eed70715ce11c4362d6a799330f57301c8355f",
+    "request by Broker client 1002": "bfc32e99cde123d084fcfcb50a7bd7d44fbf73f6bf66bfdda0baee001db8d8c0",
+    "request by Dana": "3e71b6a0d75f2f049c6014c4a8395699c37269545f9bb1dc6188eb77ee5b6ff8"
+  }
+}

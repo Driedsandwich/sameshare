@@ -1,0 +1,41 @@
+{
+  "name": "sameshare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Redemption windows for tokenised funds where nobody gains by being first",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "sameshare": "cli/sameshare.mjs"
+  },
+  "imports": {
+    "#artifacts": {
+      "browser": "./web/artifacts.mjs",
+      "default": "./cli/src/artifacts.mjs"
+    }
+  },
+  "scripts": {
+    "demo": "node cli/sameshare.mjs demo",
+    "web": "node web/build.mjs --serve",
+    "test": "node --test cli/test/*.test.mjs",
+    "test:testnet": "node --test cli/test/testnet/*.test.mjs",
+    "test:contracts": "cargo test",
+    "build:contracts": "node cli/build.mjs",
+    "build:web": "node web/build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@stellar/stellar-sdk": "17.4.0",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "esbuild": "0.28.2"
+  }
+}
