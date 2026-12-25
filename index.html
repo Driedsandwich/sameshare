@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sameshare: a fair exit when cash runs short</title>
+  <meta name="description" content="A Stellar contract that fills every redemption request in a window at the same ratio, so being first gains nothing.">
+  <meta property="og:title" content="Sameshare: 600 shares want out, there is cash for 300">
+  <meta property="og:description" content="First come, first served pays one person everything. Sameshare pays everyone the same part. Run it on Stellar testnet from the page.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://driedsandwich.github.io/sameshare/">
+  <meta property="og:image" content="https://driedsandwich.github.io/sameshare/card.png">
+  <meta property="og:image:alt" content="Two charts of the same cash. On the left one holder is paid in full and two get nothing. On the right all three are paid half.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="page">
+    <strong class="name">Sameshare</strong>
+    <nav><a href="#pool">Live pool</a><a href="#agents">For agents</a><a data-repo href="https://github.com/Driedsandwich/sameshare">Code</a></nav>
+  </header>
+
+  <main class="page">
+    <section aria-labelledby="headline">
+      <h1 id="headline">600 shares want out.<br>There is cash for <output id="covered" for="cash">300</output>.</h1>
+      <p class="lead">Pay in order, and the first person can take it all. Sameshare pays everyone the same part of what they asked for. <br><span class="key cash">paid now</span><span class="key">still waiting</span></p>
+
+      <noscript><p class="lead">The chart needs JavaScript. In numbers: first come, first served pays 306, 0 and 0. Sameshare pays 153, 51 and 102.</p></noscript>
+
+      <div class="compare">
+        <figure id="race">
+          <figcaption><b>First come, first served</b><span>The first to ask is paid first.</span></figcaption>
+          <div class="holders"></div>
+        </figure>
+        <figure id="same">
+          <figcaption><b>Sameshare</b><span>One ratio for everyone.</span></figcaption>
+          <div class="holders"></div>
+        </figure>
+      </div>
+
+      <div class="controls">
+        <label for="cash">Cash the manager brings <small>at $1.02 a share</small></label>
+        <input id="cash" type="range" min="30" max="600" step="10" value="300">
+        <b id="money"></b>
+      </div>
+
+      <div class="run">
+        <button id="run" type="button">Run it on testnet</button>
+        <p id="run-note">Makes three throwaway accounts and settles this exact case on Stellar. About two minutes. No wallet, no real money.</p>
+      </div>
+
+      <ol id="steps" hidden></ol>
+      <p id="outcome" role="status" hidden></p>
+    </section>
+
+    <section id="pool" aria-labelledby="pool-title">
+      <h2 id="pool-title">If I ask now, what do I get?</h2>
+      <p class="intro">This pool is open on testnet until 22 February 2027. The answer is read from the contract each time.</p>
+      <form id="quote">
+        <label>Shares I ask for<input name="shares" inputmode="decimal" value="100" required pattern="\d+(\.\d{1,7})?"></label>
+        <label>Cash the manager brings<input name="cash" inputmode="decimal" value="306" required pattern="\d+(\.\d{1,7})?"></label>
+        <button type="submit">Ask the contract</button>
+      </form>
+      <dl id="answer" aria-live="polite"></dl>
+    </section>
+
+    <section id="agents" aria-labelledby="agents-title">
+      <h2 id="agents-title">Agents get the same answers</h2>
+      <p class="intro">Every command is also a tool over the Model Context Protocol. A tool can read, quote and prepare a transaction. It cannot sign one.</p>
+      <pre><code>{ "mcpServers": { "sameshare": { "command": "node", "args": ["cli/sameshare.mjs", "mcp"] } } }</code></pre>
+    </section>
+  </main>
+
+  <footer class="page">Runs on Stellar testnet only. Not audited. <a href="LICENSES.txt">Licences</a> <a data-explorer>See the open pool on the explorer</a></footer>
+</body>
+</html>
