@@ -85,9 +85,15 @@ Any burnable [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ec
 
 ## Why these rules
 
-Interval funds in the United States already work this way on paper ([17 CFR 270.23c-3](https://www.law.cornell.edu/cfr/text/17/270.23c-3)): when holders tender more than the fund offered to buy back, it repurchases "on a pro rata basis", the price is set no earlier than the request deadline, and requests can be withdrawn until that deadline. Sameshare puts those three ideas in a contract, so a holder can check them instead of trusting a back office. It is not a compliance product.
+Interval funds in the United States already work this way on paper ([17 CFR 270.23c-3](https://www.law.cornell.edu/cfr/text/17/270.23c-3)): when holders tender more than the fund offered to buy back, it repurchases "on a pro rata basis", the price is set no earlier than the request deadline, and requests can be withdrawn until that deadline. Sameshare puts those three ideas in a Stellar contract, so a holder can check them on the ledger. It is not a compliance product.
 
 Funds run into this. In [its offer that closed in May 2026](https://www.sec.gov/Archives/edgar/data/1803498/000121390026084924/ea0300287-01_sctoia.htm), Blackstone Private Credit Fund was asked to buy back 191,782,834 shares and accepted 93,100,272, "on a pro rata basis". Tokenised funds plan for it: [the prospectus of Baillie Gifford's tokenised Enhanced Yield Fund](https://media.bailliegifford.com/mws/u5xcgzlf/20261127152318-baillie-gifford-tokenised-funds-icvc-prospectus-20261130.pdf) (PDF page 52) scales same-day redemptions back pro rata when they exceed that day's limit. Neither fund is connected with this project.
+
+## Close to this
+
+Several contracts already pay redemptions pro rata. On Ethereum, Centrifuge's [Tinlake](https://github.com/centrifuge/tinlake/blob/main/src/lender/tranche.sol) fills the orders of each epoch at one ratio and one price and carries the rest forward, and [Maple's withdrawal manager](https://github.com/maple-labs/withdrawal-manager-cyclical) shares out the cash when there is too little for everyone. [rwa-fund-kit](https://github.com/Arashrahmaniii/rwa-fund-kit), in Solidity, combines pro rata fills with a price set after the cutoff. On Stellar, [Tessera](https://github.com/A4-Stellar/Tessera/blob/main/contracts/vaults/src/redemption_queue.rs) and [Unqueue](https://github.com/useriousstuffs/unqueue) pay pro rata too.
+
+Sameshare brings the cutoff, the later price and the carry-over together for shares issued as Stellar assets. It also marks a window `short` when the manager pays for less than the fund committed to, gives the shares back when the manager stops responding, and keeps the clients of a shared account apart.
 
 ## For AI agents
 
